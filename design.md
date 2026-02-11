@@ -4,6 +4,8 @@
 
 > "AI proposes. Humans decide."
 
+> "Unbounded optimization can distort markets; the Governor enforces bounded decision-making." 
+
 ## High-level architecture
 
 Single-region AWS deployment. Event-driven, serverless. Signal ingestion → Credibility scoring → Insight analysis → Governor gating → Intervention delivery.
@@ -53,7 +55,7 @@ Assigns source credibility tier. IMD=0.95, Mandi=0.85, Transport=0.80, Social=0.
 Computes NecessityScore from market disruption signals. Formula: `Impact × Urgency × Credibility × (1 − FairnessPenalty)`. Classifies into Low/Medium/High bands.
 
 ### Governor (Lambda)
-Gates High-band proposals. Checks opt-in, fairness (seller exposure, diversity), policy. Defers high-impact to human approval. Logs all decisions. The system operates under bounded autonomy enforced by the Governor
+Gates High-band proposals. Checks opt-in, fairness (seller exposure, diversity), policy. Defers high-impact to human approval. Logs all decisions. The system operates under bounded autonomy enforced by the Governor.
 
 ### Health Supervisor (Lambda)
 Monitors pipeline lag, error rates, model drift. Triggers circuit breaker if anomalies detected. Auto-recovery after cooldown.
@@ -153,7 +155,7 @@ def evaluate_proposal(proposal):
             return reject("price_deviation")
     
     # High-impact
-    if proposal.necessity_score > 0.8 or proposal.impact > 40000:
+    if proposal.necessity_score > 0.75 and proposal.impact_category == "HIGH":
         return defer("human_approval_required")
     
     # Approve
