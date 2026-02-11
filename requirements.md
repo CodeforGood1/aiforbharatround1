@@ -6,6 +6,8 @@
 
 > "AI proposes. Humans decide."
 
+> "Unbounded optimization can distort markets; the Governor enforces bounded decision-making." 
+
 **Ethical Autonomous Commerce Orchestration (EACO)** — "DirectFromMakers" is an AI-powered advisory system for small-scale producers in rural India. It analyzes market signals (weather, mandi prices, transport) and proposes interventions via SMS/voice. The system advises only—never executes transactions.
 
 **Problem**: Farmers lack timely market intelligence, leading to revenue loss through poor timing and unfavorable pricing.
